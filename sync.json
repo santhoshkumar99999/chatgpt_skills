@@ -1,0 +1,14 @@
+{
+  "film_v2.mp4": {
+    "frames": 360,
+    "max_video_time_error_seconds": 3.333333342681044e-07,
+    "audio_correlation_at_zero_lag": 0.9999786382795022,
+    "peak_dBFS": -2.3369362354278564
+  },
+  "vertical_test.mp4": {
+    "frames": 72,
+    "max_video_time_error_seconds": 3.33333333379926e-07,
+    "audio_correlation_at_zero_lag": 0.9999530743141031,
+    "peak_dBFS": -11.957324981689453
+  }
+}

@@ -1,0 +1,3 @@
+# Effects
+
+See assets/effects/library.json for names and overrides. Each item inside effects includes name, optional x and y, start in shot seconds, duration, color hex, intensity, count, size, direction in degrees (up is -90), speed, opacity and spread. Motions use deterministic fields. The five emitter families are radial light, expanding ring, streak, soft cloud and particles. Combine small emitters for eyes, rings with a silhouette cut for transformation, smoke with fire and an impact ring with dust. Match activation to the wrist. Effects are screen-stage overlays. Track a moving prop in the rig when needed. Use custom paths for branching lightning and complex changes in anatomy.

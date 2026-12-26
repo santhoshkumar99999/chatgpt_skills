@@ -1,0 +1,47 @@
+{
+  "title": "ಬೆಳಗಾಯಿತು",
+  "language": "kn",
+  "format": "vertical",
+  "fps": 24,
+  "codec": "h264",
+  "style": "leather",
+  "ambience": false,
+  "shots": [
+    {
+      "scene_id": "S1",
+      "shot_id": "R1",
+      "start": 0,
+      "end": 1,
+      "duration": 1,
+      "narration": "ಬೆಳಗಾಯಿತು.",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "gesture",
+      "expression": "calm",
+      "environment": "river",
+      "camera": {
+        "angle": "full",
+        "movement": "still",
+        "from": [
+          785,
+          475,
+          1.02
+        ]
+      },
+      "lighting": "sunrise",
+      "palette": "sunrise",
+      "effects": [],
+      "sound": "",
+      "transition": "cut",
+      "objective": "Mark the river watch ending at dawn",
+      "performance": "Raise the hand as dawn reaches the water.",
+      "blocking": {
+        "keeper": {
+          "y": 692
+        }
+      }
+    }
+  ]
+}

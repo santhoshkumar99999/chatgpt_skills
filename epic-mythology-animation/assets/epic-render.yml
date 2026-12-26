@@ -1,0 +1,58 @@
+name: Validate and render V2
+on:
+  push:
+    branches: [studio-v2-stable]
+  workflow_dispatch:
+    inputs:
+      export:
+        description: Upload the two original example films for one day
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libfontconfig1 libglx0 libx11-6
+          python -m pip install -r epic-mythology-animation/requirements.txt
+      - name: Restore skill into an isolated personal directory
+        run: |
+          python install.py --skills-dir "$RUNNER_TEMP/skills"
+          echo "STUDIO=$RUNNER_TEMP/skills/epic-mythology-animation" >> "$GITHUB_ENV"
+      - name: Check identity locks, portrait framing, subtitles and cache
+        run: |
+          python "$STUDIO/scripts/smoke_test.py"
+          python "$STUDIO/scripts/verify_v2.py"
+      - name: Render both masters from installed code and approved project files
+        run: |
+          python "$STUDIO/scripts/rerender.py" .
+          python "$STUDIO/scripts/validate_video.py" film_v2.mp4
+          cp Landscape/final/mix.wav Landscape/mix.wav
+          cp Lamp/final/mix.wav Lamp/mix.wav
+      - name: Check all timestamps, audio agreement and portrait edges
+        run: |
+          python verify_sync.py
+          python inspect_portrait.py
+      - name: Export public examples on manual request
+        if: github.event_name == 'workflow_dispatch' && inputs.export
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-v2-examples
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            film_v2.mp4
+            vertical_test.mp4
+            sync.json

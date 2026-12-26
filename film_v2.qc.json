@@ -1,0 +1,23 @@
+{
+  "file": "film_v2.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "frames": 360,
+  "seconds": 15.0,
+  "video": "h264",
+  "audio": "AAC 48000",
+  "color": "bt709",
+  "duplicate_candidates": [],
+  "cuts": [
+    96,
+    192,
+    288
+  ],
+  "dark_edges": [
+    69.0,
+    63.0,
+    50.0,
+    30.0
+  ]
+}

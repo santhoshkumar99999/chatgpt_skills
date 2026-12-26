@@ -1,0 +1,5 @@
+# Performance
+
+Coordinates are in design units. The actor origin is the head, feet at y 330. The near arm solves a two-link chain toward the grip. Keep targets inside the sum of arm lengths. Test elbow direction at extremes. Use idle, awaken, gesture, raise, hold, walk, run or fight. Override per actor with blocking keyed by ID and fields x, y (ground), scale, facing (1 or -1), travel, action, expression. Expressions include calm, alert, grief and anger. A reversed puppet reverses handedness. Draw a second orientation where this matters.
+
+Use a preparatory settling motion, a committed stroke and delayed cloth recovery. Cut on stillness or a shared moving shape. Keep a planted foot fixed to a marked step during contact. Inspect gait frame by frame and replace generic cycles where the path or terrain differs. Use a separate contact pose, hit reaction and recovery for combat. Preserve breathing on listening holds. The base figure has an articulated grip and simplified fingers. Add separate fingertip keys for meaningful mudras.

@@ -1,0 +1,19 @@
+{
+  "file": "vertical_test.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 72,
+  "seconds": 3.0,
+  "video": "h264",
+  "audio": "AAC 48000",
+  "color": "bt709",
+  "duplicate_candidates": [],
+  "cuts": [],
+  "dark_edges": [
+    56.0,
+    53.0,
+    72.0,
+    84.0
+  ]
+}
