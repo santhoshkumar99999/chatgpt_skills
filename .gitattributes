@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.zip binary
+# Character identity is calculated from the exact approved bytes.
+**/characters/*.json -text
+**/character_templates/*.json -text
+*.lock -text
