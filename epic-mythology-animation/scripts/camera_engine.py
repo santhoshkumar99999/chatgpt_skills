@@ -96,7 +96,7 @@ def frame(doc,s,t,w,h,cast):
         p.pop()
     if blur and focus!='actor':p.pop()
     if moonriver:
-        river.foreground(p,T,cam,z*900/h)
+        river.foreground(p,T,cam,z*900/h,portrait=w<h)
     else:
         front(p,T,cam,s['environment'],depth[-1],z*900/h)
     layers(p,art,s.get('overlay',[]),u,s['action'],cam)

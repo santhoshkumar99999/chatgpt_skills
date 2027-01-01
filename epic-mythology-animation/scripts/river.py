@@ -125,19 +125,28 @@ def stage(p, t, camera, zoom, settings):
         p.e(x,y,12,3,COPPER);p.e(x,y-6,2.4,6,Y)
         p.glow(x,y-5,33,'ffb951',.71)
         p.l(x-9,y+8,x+8,y+8,G,1.6)
-    for j in range(4):
+    for j in range(11):
         x2=879+38*j;y=767+34*j
         p.box(-2400,y,2400+x2,38,'261f3d')
         p.l(-2400,y,x2,y,COPPER,3)
         p.l(-2400,y+6,x2,y+6,'744256',2)
         for i in range(0,50):
             p.e(x2-i*31-15,y+20,3,3,COPPER)
-    p.box(-2400,903,3420,800,NIGHT)
+    p.box(-2400,1141,3697,800,NIGHT)
 
 
-def foreground(p,t,cam,zoom):
+def foreground(p,t,cam,zoom,portrait=False):
     k=1+.34*(1-1/zoom)
     p.push(800*(1-k)-cam[0]*.36,450*(1-k)-cam[1]*.36,k)
+    # Keep the taller sky clear along the portrait flight path.
+    if not portrait:
+        arch(p,t)
+    for j in range(10):
+        lotus(p,1025+j*87,842+52*sin(j*39),1+sin(j*2)*.44,t)
+    p.pop()
+
+
+def arch(p,t):
     for side in (-1,1):
         p.push(800+side*805,0,-side,0,1)
         p.p('M-850 -640 L990 -640 L990 -166 Q387 -62 275 52 Q165 54 163 143 Q40 151 59 326 L58 990 L-850 990Z',
@@ -158,6 +167,3 @@ def foreground(p,t,cam,zoom):
             p.l(-28,36,28,36,G,3);p.jewel(0,19,8)
             p.pop();p.pop()
         p.pop()
-    for j in range(10):
-        lotus(p,1025+j*87,842+52*sin(j*39),1+sin(j*2)*.44,t)
-    p.pop()

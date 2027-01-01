@@ -3,7 +3,8 @@ from copy import deepcopy
 from math import dist, radians, cos, sin
 from camera_engine import camera
 from flight import curve, position, performance
-from ink import ROOT, read, preset
+from ink import ROOT, read, preset, sk, Pen
+from river import foreground
 from performance import anchors, solve
 from studio import validate
 
@@ -50,6 +51,25 @@ def test():
                     margins.append((min(u,v,1-u,1-v),t))
         print(aspect,'tightest margin and time',min(margins))
         assert min(margins)[0] > .01
+    # Check the actual foreground at flight height, including bells and arch trim.
+    w,h = 360,640
+    for i in range(round(2*d['fps'])):
+        t = 6+i/d['fps']
+        cx,cy,z,r = camera(d['shots'][-1],(t-6)/2,w,h)
+        surf = sk.Surface(w,h)
+        p = Pen(surf.getCanvas())
+        p.c.clear(0)
+        p.push(w/2,h/2,z,r)
+        p.push(-cx,-cy)
+        foreground(p,t,(cx-800,cy-450),z*900/h,portrait=True)
+        p.pop()
+        p.pop()
+        bx,by,k,_ = position(d,cfg,t)
+        x = round(w/2+(cfg['x']+bx-cx)*z)
+        y = round(h/2+(cfg['y']-330+by-cy)*z)
+        radius = round(48*z*k)
+        alpha = surf.makeImageSnapshot().toarray()[:,:,3]
+        assert not alpha[y-radius:y+radius,x-radius:x+radius].any(), t
     print('Passed contact, shot continuity, framing and invalid project checks')
 
 
