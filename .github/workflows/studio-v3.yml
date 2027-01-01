@@ -1,0 +1,46 @@
+name: Render Sky Messenger and test V3
+on:
+  push:
+    branches: [studio-v3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the skill from a clean checkout
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libfontconfig1 libglx0 libx11-6
+          python -m pip install -r epic-mythology-animation/requirements.txt
+          python install.py --skills-dir "$RUNNER_TEMP/skills"
+          echo "SCRIPTS=$RUNNER_TEMP/skills/epic-mythology-animation/scripts" >> "$GITHUB_ENV"
+      - name: Check old projects and new motion controls
+        run: |
+          python "$SCRIPTS/smoke_test.py"
+          python "$SCRIPTS/verify_v2.py"
+          python "$SCRIPTS/verify_v3.py"
+      - name: Render and decode both films
+        run: |
+          for aspect in landscape vertical
+          do
+            python "$SCRIPTS/studio.py" "out/$aspect" --format "$aspect" --board-only
+            python "$SCRIPTS/studio.py" "out/$aspect"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sky-messenger
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            out/*/final/film.mp4
+            out/*/final/film.qc.json
+            out/*/final/storyboard.jpg

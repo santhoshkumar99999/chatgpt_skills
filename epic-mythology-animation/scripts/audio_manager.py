@@ -29,10 +29,15 @@ def mix(project,doc,out):
             bed[start:end]+=sig*env*(.084 if key=='thunder' else .018)
         elif key:raise ValueError('Supply audio/'+key+'.wav')
         for offset,kind in s.get('cues',[]):
-            i=start+round(offset*SR);length=min(end-i,int(SR*{'grip':.25,'silk':.59,'ring':.8}[kind]))
-            if length<=0:raise ValueError('Cue outside shot')
+            i=start+round(offset*SR);length=min(end-i,int(SR*{'grip':.25,'silk':.59,'ring':.8,'flutter':.29,'chirp':.32}[kind]))
+            if length<2 or i<start:raise ValueError('Cue outside shot')
             tau=np.arange(length)/SR
-            if kind=='silk':
+            if kind=='flutter':
+                sig=(noise(length,21)*.045+noise(length,6)*.009)*np.sin(pi*tau/tau[-1])**4
+            elif kind=='chirp':
+                phase=2*pi*(1490*tau+3900*tau**2-8100*tau**3)
+                sig=(np.sin(phase)+.13*np.sin(phase*2))*.026*np.sin(pi*tau/tau[-1])**3
+            elif kind=='silk':
                 sig=(noise(length,10)-noise(length,31)*.36)*.011*np.sin(pi*tau/tau[-1])**3
             else:
                 freq=1220 if kind=='grip' else 887
@@ -50,6 +55,8 @@ def mix(project,doc,out):
         if line:subs.append(f"{len(subs)+1}\n{stamp(s['start'])} --> {stamp(s['start']+len(v)/SR if vo.exists() else s['end'])}\n{line}\n")
         l=min(n//2,1200);ramp=np.linspace(0,1,l);bed[start:start+l]*=ramp;bed[end-l:end]*=ramp[::-1]
     if subs:(out/'captions.srt').write_text('\n'.join(subs),encoding='utf8')
+    elif (out/'captions.srt').exists():
+        (out/'captions.srt').unlink()
     peaks=np.maximum.reduceat(abs(voice),np.arange(0,total,960))
     gain=np.minimum(1,np.convolve(np.pad(peaks,(7,7)),np.ones(15),'valid')*3)
     bed*=1-.78*np.interp(np.arange(total),np.arange(len(peaks))*960,gain)

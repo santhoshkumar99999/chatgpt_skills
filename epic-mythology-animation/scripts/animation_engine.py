@@ -1,3 +1,4 @@
+from flight import hand
 from ink import *
 from performance import solve,filigree,blade_light
 rig=read(ROOT/'assets/rig_templates/profile.json')
@@ -168,16 +169,19 @@ def warrior(p,t,u,actor,action,expr,view='side',only=None,stride=72,A=None):
         p.pop()
     group('grip')
     p.push(x,y,1,A['wrist'] if A else 0)
-    if A:
-        p.e(0,0,12,12,f,I,1.6)
-        for i in range(4):
-            p.l(-3,-7+i*5,8-i,-7+i*5,I,6.4)
-            p.l(-3,-7+i*5,8-i,-7+i*5,f,4.8)
-        p.e(2,-2,1.8,2.2,m,D,.6)
+    if A and A.get('palm'):
+        hand(p,f,m,A)
     else:
-        for i in range(4):p.box(-9,-11+i*5,18,5.6,f,I,1)
-    x=y=0
-    p.l(x-9,y-7,x+3,y-12,I,8);p.l(x-9,y-7,x+3,y-12,f,6)
+        if A:
+            p.e(0,0,12,12,f,I,1.6)
+            for i in range(4):
+                p.l(-3,-7+i*5,8-i,-7+i*5,I,6.4)
+                p.l(-3,-7+i*5,8-i,-7+i*5,f,4.8)
+            p.e(2,-2,1.8,2.2,m,D,.6)
+        else:
+            for i in range(4):p.box(-9,-11+i*5,18,5.6,f,I,1)
+        x=y=0
+        p.l(x-9,y-7,x+3,y-12,I,8);p.l(x-9,y-7,x+3,y-12,f,6)
     p.pop()
     group('spill')
     if power:p.glow(70,-16,166,'ffb433',power*(.27 if A else .55))

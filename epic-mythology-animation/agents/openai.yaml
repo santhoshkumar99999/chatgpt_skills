@@ -1,4 +1,4 @@
 interface:
   display_name: "Epic Mythology Animation Studio"
-  short_description: "Direct Indian epics with articulated V2 puppet rigs"
+  short_description: "Direct epic films with articulated rigs and camera paths"
   default_prompt: "Use $epic-mythology-animation to turn my story into an animated film."

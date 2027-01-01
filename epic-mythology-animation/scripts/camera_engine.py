@@ -1,3 +1,4 @@
+import flight, river
 from ink import *
 from layers import layers
 from performance import pose
@@ -16,6 +17,10 @@ def camera(s,u,w,h):
     v=min(1,u*c.get('speed',1)/c.get('stop',1))
     if c.get('ease','smooth')=='smooth':v=ease(v)
     x,y,z=[i+(j-i)*v for i,j in zip(start,end)]
+    if 'path' in c:
+        portrait = w < h and 'portrait_path' in c
+        keys = c['portrait_path'] if portrait else c['path']
+        x, y, z = flight.curve(keys, min(1,u*c.get('speed',1)/c.get('stop',1)))
     z*=c.get('lens',50)/50
     if 'fov' in c:z*=math.tan(.47)/math.tan(math.radians(c['fov']/2))
     if m=='orbit':x+=50*sin(v*pi)
@@ -38,7 +43,14 @@ def frame(doc,s,t,w,h,cast):
         if v:p.c.saveLayer(None,sk.Paint(ImageFilter=sk.ImageFilters.Blur(v,v)))
     layer(blur if focus=='actor' else 0)
     depth=c.get('parallax',[.12,.32,.51,.7,.8,1,1.36])
-    landscape(p,T,{**s,'_depth':depth,'_z':z*900/h,'_reveal':ease(u*1.5) if s['action']=='hold' else 0},cam)
+    moonriver = s['environment'] == 'moonriver'
+    if moonriver:
+        settings = dict(s.get('set',{}))
+        if w<h and 'portrait_moon' in settings:
+            settings['moon'] = settings['portrait_moon']
+        river.stage(p,T,cam,z*900/h,settings)
+    else:
+        landscape(p,T,{**s,'_depth':depth,'_z':z*900/h,'_reveal':ease(u*1.5) if s['action']=='hold' else 0},cam)
     art=Path(doc.get('_art','.'))
     layers(p,art,s.get('underlay',[]),u,s['action'],cam)
     if blur and focus=='actor':p.pop()
@@ -53,7 +65,7 @@ def frame(doc,s,t,w,h,cast):
         lamp(p,*s['lamp'],T)
     ids=s['characters'];style=doc.get('style','leather')
     for j,key in enumerate(ids):
-        actor=cast[key];cfg=s.get('blocking',{}).get(key,{})
+        actor=cast[key];cfg={**doc.get('blocking',{}).get(key,{}),**s.get('blocking',{}).get(key,{})}
         action=cfg.get('action',s['action']);direction=cfg.get('facing',1 if j==0 else -1)
         size=actor.get('scale',1)*cfg.get('scale',1)
         offset=(j-(len(ids)-1)/2)*min(340,w/z/max(len(ids),1))
@@ -65,11 +77,28 @@ def frame(doc,s,t,w,h,cast):
         dark=style=='silhouette' or c['angle']=='silhouette'
         if dark:p.c.saveLayer(None,sk.Paint(ColorFilter=sk.ColorFilters.Blend(col(I),sk.BlendMode.kSrcIn)))
         if 'layers' in actor:layers(p,art,actor['layers'],u,action)
-        else:warrior(p,T,u,actor,action,cfg.get('expression',s['expression']),cfg.get('view','side'),stride=travel/(2*cycles*size*direction),A=pose({**s,**cfg},u) if cfg.get('pose',s.get('pose')) else None)
+        else:
+            a = None
+            if 'track' in cfg:
+                a = flight.performance(doc,cfg,T)
+            elif cfg.get('pose',s.get('pose')):
+                a = pose({**s,**cfg},u)
+            if cfg.get('hand') == 'palm':
+                if a is None:
+                    a = pose(cfg,u)
+                a['palm'] = True
+                actor = {**actor, 'weapon': None}
+            warrior(p,T,u,actor,action,cfg.get('expression',s['expression']),
+                    cfg.get('view','side'),stride=travel/(2*cycles*size*direction),A=a)
+            if 'flight' in cfg:
+                flight.bird(p,doc,cfg,T)
         if dark:p.pop()
         p.pop()
     if blur and focus!='actor':p.pop()
-    front(p,T,cam,s['environment'],depth[-1],z*900/h)
+    if moonriver:
+        river.foreground(p,T,cam,z*900/h)
+    else:
+        front(p,T,cam,s['environment'],depth[-1],z*900/h)
     layers(p,art,s.get('overlay',[]),u,s['action'],cam)
     for item in s['effects']:emit(p,item,t)
     p.pop();p.pop()

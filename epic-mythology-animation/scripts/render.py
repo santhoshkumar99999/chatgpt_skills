@@ -29,7 +29,7 @@ def render(project,preview=False,gpu=False):
         pos=s['end']
     board(project,doc,out);mix(project,doc,out)
     enc=encoder(codec,gpu);print('Encoder',enc,flush=True)
-    base=hashlib.sha256(str((w,h,fps,enc,cast,doc.get('style'))).encode())
+    base=hashlib.sha256(str((w,h,fps,enc,cast,doc.get('style'),doc.get('performances'),doc.get('blocking'),pos)).encode())
     for ext in ('*.py','*.json'):
         for path in sorted(ROOT.rglob(ext)):base.update(path.read_bytes())
     parts=[]

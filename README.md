@@ -5,9 +5,29 @@
 
 A personal Codex skill and a local Python renderer for Indian epic storytelling. Codex develops the screenplay and shot list. Skia draws the articulated puppets and layered sets. FFmpeg encodes the animation and synchronized effects.
 
+## V3 example · The Sky Messenger
+
+![Arka opens his palm and a golden bird takes flight above a moonlit river](review/messenger.jpg)
+
+An eight-second performance continues across four shots. Arka shifts his weight and opens his hand. The bird lifts off at 4.5 seconds, leaving a trail of sparks. The moon, reflections, temple skyline and foreground bells move at different depths. The portrait version has its own camera path.
+
+[Edit the scene](epic-mythology-animation/examples/messenger.json) · [Timing and controls](epic-mythology-animation/references/flight.md) · [Run validation](https://github.com/santhoshkumar99999/chatgpt_skills/actions/workflows/studio-v3.yml)
+
+After installing the dependencies, run these from the repository root.
+
+```sh
+python epic-mythology-animation/scripts/studio.py out/sky --preview
+python epic-mythology-animation/scripts/studio.py out/sky
+python epic-mythology-animation/scripts/studio.py out/short --format vertical
+```
+
+Open `out/sky/final/film.mp4` and `out/short/final/film.mp4`. Use `--story path/to/story.json` on the first run for a different project. Edit the resulting story.json for subsequent renders. The command preserves those edits and rejects conflicting creation flags.
+
+## Earlier work
+
 ![Four storyboard frames showing the temple, the warrior waking, the sword lift and the final reveal](Landscape/storyboard.jpg)
 
-## The two example films
+## V2 example films
 
 | Film | Format | Performance |
 | --- | --- | --- |
@@ -35,10 +55,10 @@ sudo apt-get update
 sudo apt-get install -y ffmpeg libgl1 libegl1 libfontconfig1 libglx0 libx11-6 python3-venv
 ```
 
-Clone the release or unpack [Studio-V2-complete.zip](https://github.com/santhoshkumar99999/chatgpt_skills/releases/download/v2.0.0/Studio-V2-complete.zip) and enter the folder containing this README. Use a Python environment that Codex can access.
+Clone the V3 branch and enter the folder containing this README. Use a Python environment that Codex can access.
 
 ```sh
-git clone --branch v2.0.0 --single-branch https://github.com/santhoshkumar99999/chatgpt_skills.git
+git clone --branch studio-v3 --single-branch https://github.com/santhoshkumar99999/chatgpt_skills.git
 cd chatgpt_skills
 python -m venv .venv
 ```
@@ -50,10 +70,10 @@ python -m pip install -r epic-mythology-animation/requirements.txt
 ffmpeg -version
 ffprobe -version
 python install.py
-python epic-mythology-animation/scripts/verify_v2.py
+python epic-mythology-animation/scripts/verify_v3.py
 ```
 
-The installer copies the skill into `$CODEX_HOME/skills`, defaulting to `~/.codex/skills`. It refuses to overwrite an existing copy. For a test installation use `python install.py --skills-dir out/test-skills`. If using the [skill-only ZIP](https://github.com/santhoshkumar99999/chatgpt_skills/releases/download/v2.0.0/Studio-V2-skill.zip), extract its single folder into the skills directory and install its requirements. Keep the virtual environment and tell Codex which interpreter to use when needed.
+The installer copies the skill into `$CODEX_HOME/skills`, defaulting to `~/.codex/skills`. It refuses to overwrite an existing copy. For a test installation use `python install.py --skills-dir out/test-skills`. To upgrade, first back up the installed skill outside your skills directory and move the existing folder there before installing. Keep the virtual environment and tell Codex which interpreter to use when needed.
 
 ## Activate in Codex
 
@@ -63,7 +83,9 @@ Start a new conversation. Restart Codex if the skill list needs refreshing. Invo
 
 > Use $epic-mythology-animation to animate a courier returning a royal seal. Hindi, 30 seconds, 16:9. Build a new character design and use only sound effects.
 
-## Render locally
+> Use $epic-mythology-animation to render The Sky Messenger in portrait. Keep the original handoff timing and give me the storyboard and MP4.
+
+## Render the V2 projects locally
 
 The following commands use the repository's bundled skill. A fresh output folder leaves the approved timelines and downloaded masters untouched.
 
@@ -83,6 +105,8 @@ python epic-mythology-animation/scripts/render.py out/river
 ```
 
 ## GitHub Actions
+
+For V3, [Render Sky Messenger and test V3](https://github.com/santhoshkumar99999/chatgpt_skills/actions/workflows/studio-v3.yml) runs on pushes to `studio-v3` and supports manual dispatch from the default branch. It installs the skill on a standard Ubuntu runner, checks V2 and V3, and decodes both full-resolution masters. Download the `sky-messenger` artifact from the completed run within one day. It includes both films, boards and quality reports.
 
 Open [Validate and render V2](https://github.com/santhoshkumar99999/chatgpt_skills/actions/workflows/validate.yml), select **Run workflow**, choose **studio-v2-stable**, and run. The standard Ubuntu job installs into a clean skills directory, tests the renderer, renders both example projects at full resolution, and verifies the decoded files. Select **Upload the two original example films for one day** only if you want a downloadable example artifact. Pushes to the stable branch validate automatically. No personal credentials are required in the workflow. Use only publishable content on this public repository.
 

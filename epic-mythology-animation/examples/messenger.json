@@ -1,0 +1,738 @@
+{
+  "title": "The Sky Messenger",
+  "edition": 3,
+  "language": "en",
+  "format": "landscape",
+  "fps": 24,
+  "codec": "h264",
+  "style": "leather",
+  "performances": {
+    "free": {
+      "chin": [
+        [
+          0,
+          19
+        ],
+        [
+          0.26,
+          15
+        ],
+        [
+          0.41,
+          22
+        ],
+        [
+          0.55,
+          0
+        ],
+        [
+          0.71,
+          -19
+        ],
+        [
+          0.84,
+          -22
+        ],
+        [
+          1,
+          -16
+        ]
+      ],
+      "lid": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.29,
+          1
+        ],
+        [
+          0.31,
+          0
+        ],
+        [
+          0.345,
+          1
+        ],
+        [
+          0.59,
+          1
+        ],
+        [
+          0.72,
+          0.75
+        ],
+        [
+          0.84,
+          1
+        ]
+      ],
+      "gaze": [
+        [
+          0,
+          0.56
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          0.6,
+          0.97
+        ],
+        [
+          0.83,
+          0.55
+        ]
+      ],
+      "brow": [
+        [
+          0,
+          0
+        ],
+        [
+          0.34,
+          1
+        ],
+        [
+          0.58,
+          -1
+        ],
+        [
+          0.95,
+          0
+        ]
+      ],
+      "weight": [
+        [
+          0,
+          -5
+        ],
+        [
+          0.35,
+          4
+        ],
+        [
+          0.44,
+          -4
+        ],
+        [
+          0.56,
+          9
+        ],
+        [
+          0.69,
+          2
+        ],
+        [
+          1,
+          -4
+        ]
+      ],
+      "breath": [
+        [
+          0,
+          0
+        ],
+        [
+          0.23,
+          3
+        ],
+        [
+          0.42,
+          -2
+        ],
+        [
+          0.56,
+          4
+        ],
+        [
+          0.75,
+          -3
+        ],
+        [
+          0.92,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "shoulder": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.32,
+          0.35
+        ],
+        [
+          0.45,
+          0.21
+        ],
+        [
+          0.56,
+          1
+        ],
+        [
+          0.69,
+          0.81
+        ],
+        [
+          1,
+          0.33
+        ]
+      ],
+      "lift": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.31,
+          0.44
+        ],
+        [
+          0.44,
+          0.34
+        ],
+        [
+          0.57,
+          0.9
+        ],
+        [
+          0.66,
+          0.81
+        ],
+        [
+          0.9,
+          0.36
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "wrist": [
+        [
+          0,
+          2
+        ],
+        [
+          0.43,
+          6
+        ],
+        [
+          0.55,
+          -11
+        ],
+        [
+          0.65,
+          -6
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "spread": [
+        [
+          0,
+          0.17
+        ],
+        [
+          0.36,
+          0.33
+        ],
+        [
+          0.52,
+          1
+        ],
+        [
+          0.83,
+          0.91
+        ],
+        [
+          1,
+          0.47
+        ]
+      ],
+      "swing": [
+        [
+          0,
+          0
+        ],
+        [
+          0.32,
+          -9
+        ],
+        [
+          0.46,
+          10
+        ],
+        [
+          0.56,
+          -11
+        ],
+        [
+          0.62,
+          12
+        ],
+        [
+          0.69,
+          -5
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "light": [
+        [
+          0,
+          0.33
+        ],
+        [
+          0.34,
+          0.77
+        ],
+        [
+          0.46,
+          0.61
+        ],
+        [
+          0.56,
+          1
+        ],
+        [
+          0.65,
+          0.33
+        ],
+        [
+          0.77,
+          0
+        ]
+      ]
+    }
+  },
+  "blocking": {
+    "keeper": {
+      "x": 674,
+      "y": 767,
+      "track": "free",
+      "hand": "palm",
+      "flight": {
+        "release": 4.5,
+        "path": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0.42,
+            63,
+            -48,
+            1.12,
+            -18
+          ],
+          [
+            1,
+            163,
+            -77,
+            1.24,
+            6
+          ],
+          [
+            1.65,
+            206,
+            -144,
+            1.2,
+            -21
+          ],
+          [
+            2.41,
+            305,
+            -203,
+            1,
+            5
+          ],
+          [
+            3.5,
+            472,
+            -263,
+            0.7,
+            -13
+          ]
+        ]
+      }
+    }
+  },
+  "shots": [
+    {
+      "scene_id": "S1",
+      "shot_id": "B1",
+      "start": 0,
+      "end": 2,
+      "duration": 2,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "gesture",
+      "expression": "calm",
+      "environment": "moonriver",
+      "camera": {
+        "angle": "wide",
+        "movement": "push",
+        "path": [
+          [
+            0,
+            800,
+            450,
+            1
+          ],
+          [
+            0.52,
+            770,
+            468,
+            1.14
+          ],
+          [
+            1,
+            748,
+            507,
+            1.5
+          ]
+        ],
+        "portrait_path": [
+          [
+            0,
+            767,
+            466,
+            1
+          ],
+          [
+            0.5,
+            740,
+            501,
+            1.17
+          ],
+          [
+            1,
+            722,
+            536,
+            1.38
+          ]
+        ]
+      },
+      "lighting": "moonlight",
+      "effects": [],
+      "sound": "bell",
+      "cues": [
+        [
+          1.4,
+          "silk"
+        ]
+      ],
+      "transition": "cut",
+      "fade_frames": 10,
+      "objective": "The last light at the river",
+      "set": {
+        "portrait_moon": [
+          954,
+          237
+        ]
+      }
+    },
+    {
+      "scene_id": "S1",
+      "shot_id": "B2",
+      "start": 2,
+      "end": 4,
+      "duration": 2,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "gesture",
+      "expression": "calm",
+      "environment": "moonriver",
+      "camera": {
+        "angle": "close",
+        "movement": "push",
+        "path": [
+          [
+            0,
+            746,
+            464,
+            3.36
+          ],
+          [
+            0.54,
+            735,
+            469,
+            3.72
+          ],
+          [
+            1,
+            743,
+            466,
+            3.54
+          ]
+        ],
+        "portrait_path": [
+          [
+            0,
+            749,
+            454,
+            2.08
+          ],
+          [
+            0.55,
+            751,
+            455,
+            2.2
+          ],
+          [
+            1,
+            749,
+            464,
+            2.04
+          ]
+        ]
+      },
+      "lighting": "moonlight",
+      "effects": [],
+      "sound": "wind",
+      "cues": [
+        [
+          0.24,
+          "chirp"
+        ],
+        [
+          0.65,
+          "chirp"
+        ],
+        [
+          1.22,
+          "silk"
+        ]
+      ],
+      "transition": "cut",
+      "fade_frames": 10,
+      "objective": "The messenger calls",
+      "set": {
+        "portrait_moon": [
+          954,
+          237
+        ]
+      }
+    },
+    {
+      "scene_id": "S1",
+      "shot_id": "B3",
+      "start": 4,
+      "end": 6,
+      "duration": 2,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "gesture",
+      "expression": "calm",
+      "environment": "moonriver",
+      "camera": {
+        "angle": "medium",
+        "movement": "push",
+        "path": [
+          [
+            0,
+            741,
+            460,
+            2.68
+          ],
+          [
+            0.36,
+            772,
+            427,
+            2.38
+          ],
+          [
+            0.7,
+            821,
+            400,
+            2.2
+          ],
+          [
+            1,
+            861,
+            375,
+            1.95
+          ]
+        ],
+        "portrait_path": [
+          [
+            0,
+            745,
+            470,
+            1.89
+          ],
+          [
+            0.31,
+            767,
+            443,
+            1.63
+          ],
+          [
+            0.68,
+            816,
+            410,
+            1.2
+          ],
+          [
+            1,
+            855,
+            404,
+            1.04
+          ]
+        ]
+      },
+      "lighting": "moonlight",
+      "effects": [],
+      "sound": "wind",
+      "cues": [
+        [
+          0.23,
+          "ring"
+        ],
+        [
+          0.52,
+          "flutter"
+        ],
+        [
+          0.85,
+          "flutter"
+        ],
+        [
+          1.19,
+          "flutter"
+        ],
+        [
+          1.52,
+          "flutter"
+        ]
+      ],
+      "transition": "cut",
+      "fade_frames": 10,
+      "objective": "Arka lets go",
+      "set": {
+        "portrait_moon": [
+          954,
+          237
+        ]
+      }
+    },
+    {
+      "scene_id": "S1",
+      "shot_id": "B4",
+      "start": 6,
+      "end": 8,
+      "duration": 2,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "gesture",
+      "expression": "calm",
+      "environment": "moonriver",
+      "camera": {
+        "angle": "wide",
+        "movement": "push",
+        "path": [
+          [
+            0,
+            870,
+            442,
+            1.37
+          ],
+          [
+            0.5,
+            847,
+            403,
+            1.14
+          ],
+          [
+            1,
+            813,
+            444,
+            1
+          ]
+        ],
+        "portrait_path": [
+          [
+            0,
+            855,
+            462,
+            1.015
+          ],
+          [
+            0.5,
+            916,
+            435,
+            0.805
+          ],
+          [
+            1,
+            965,
+            430,
+            0.67
+          ]
+        ]
+      },
+      "lighting": "moonlight",
+      "effects": [],
+      "sound": "ocean",
+      "cues": [
+        [
+          0.18,
+          "flutter"
+        ],
+        [
+          0.52,
+          "flutter"
+        ],
+        [
+          0.88,
+          "chirp"
+        ],
+        [
+          1.21,
+          "flutter"
+        ]
+      ],
+      "transition": "fade",
+      "fade_frames": 10,
+      "objective": "Across the moon",
+      "set": {
+        "portrait_moon": [
+          954,
+          237
+        ]
+      }
+    }
+  ]
+}

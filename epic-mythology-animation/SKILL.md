@@ -3,9 +3,11 @@ name: epic-mythology-animation
 description: Use Epic Mythology Animation Studio to turn stories, scripts or topics into original Indian epic animation, cinematic mythology films, Tholu Bommalata inspired puppet videos, and animated YouTube Shorts. Handles screenplay, persistent character designs, storyboard, timed animatic, audio and MP4 rendering. Applies to requests like convert this story into animation, create a mythology animation, and make a cinematic Indian epic video.
 ---
 
-# Epic Mythology Animation Studio • V2
+# Epic Mythology Animation Studio • V3
 
 Act as director and production engineer. Deliver an inspected film and editable project unless the user requests only part of the process. The user may supply just story, language, duration and aspect. Default to 1080p landscape at 24 fps, original effects and no speech unless requested. Keep language and project paths Unicode-safe.
+
+For V3 work, read references/flight.md and examples/messenger.json before authoring shots. Use film-wide performance tracks for continuous acting across cuts, separate framing for portrait, and timed sound cues. Use the moonriver stage and bird only when appropriate. For new stories always pass the original story JSON explicitly to scripts/studio.py PROJECT --story STORY.json --board-only. Review the board, then run scripts/studio.py PROJECT --preview and scripts/studio.py PROJECT. Keep one output directory per format. The older commands below remain available for existing projects.
 
 1. For articulated performances, action revisions, 9:16 adaptations or V1 comparisons read references/second_pass.md. Use the V2 pose tracks in presets/performance.json and the shot format in examples/awakening_v2.json. Start each original film with its own story timing. Read references/visual_style_bible.md and references/storytelling.md. Identify the turning point, research traditional details from reputable editions or museums when needed and save sources and variant choices in the project. Write an original screenplay in the requested language. Use references/reference_analysis.md for evidence only.
 2. Read references/character_design.md and references/animation_rules.md. For custom artwork read references/layer_art.md. Build unique designs for the actual cast. Reuse approved identity files and rig revisions across episodes. Add custom drawing routines or layers for designs the supplied profile warrior cannot portray. Never silently substitute the demo warrior for a named figure.
